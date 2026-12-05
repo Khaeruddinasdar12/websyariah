@@ -30,6 +30,11 @@ const nextConfig: NextConfig = {
         destination: "/tim-kami",
         permanent: true,
       },
+      {
+        source: "/duta",
+        destination: "/pemilihan-duta-2026",
+        permanent: false,
+      },
     ];
   },
 

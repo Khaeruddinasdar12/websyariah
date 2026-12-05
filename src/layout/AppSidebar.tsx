@@ -20,6 +20,7 @@ import {
   DocsIcon,
   ArrowRightIcon,
   ChatIcon,
+  ShootingStarIcon,
 } from "../icons/index";
 import SidebarWidget from "./SidebarWidget";
 import { renderIcon } from "@/utils/renderIcon";
@@ -73,6 +74,11 @@ const AppSidebar: React.FC = () => {
       icon: ChatIcon,
       name: "Testimoni",
       path: "/admin/testimoni",
+    },
+    {
+      icon: ShootingStarIcon,
+      name: "Duta",
+      path: "/admin/duta",
     },
     {
       icon: UserCircleIcon,

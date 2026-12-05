@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "relay": "node scripts/sevima-relay.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

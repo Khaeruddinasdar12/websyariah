@@ -58,6 +58,7 @@ export default function Navbar() {
     { name: t('nav.about'), href: '/tentang', key: 'about' },
     { name: t('nav.accreditation'), href: '/akreditasi', key: 'accreditation' },
     { name: t('nav.services'), href: '/layanan', key: 'services' },
+    { name: t('nav.duta'), href: '/pemilihan-duta-2026', key: 'duta' },
     { name: t('nav.contact'), href: '/kontak', key: 'contact' },
   ];
 

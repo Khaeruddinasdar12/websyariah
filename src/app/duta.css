@@ -1,0 +1,712 @@
+@property --value {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.duta-page {
+  --duta-navy: #123a5c;
+  --duta-navy-deep: #0c2740;
+  --duta-ink: #141413;
+  --duta-gold: #8d7348;
+  --duta-gold-soft: #dcc9a4;
+  --duta-pearl: #f7f4ee;
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(880px 420px at 8% -8%, rgba(220, 201, 164, 0.55), transparent 58%),
+    radial-gradient(640px 360px at 100% 0%, rgba(29, 92, 143, 0.16), transparent 50%),
+    linear-gradient(180deg, #f8f4ec 0%, #f4f6f8 42%, #e7eef4 100%);
+  color: var(--duta-ink);
+}
+
+.duta-ambient {
+  position: absolute;
+  inset: -8% 0 auto;
+  height: 28rem;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 40%, rgba(141, 115, 72, 0.22), transparent 34%),
+    radial-gradient(circle at 82% 20%, rgba(29, 92, 143, 0.18), transparent 36%);
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .duta-ambient {
+    animation: duta-drift 16s ease-in-out infinite alternate;
+  }
+
+  .duta-page.is-paused .duta-ambient {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes duta-drift {
+  from { translate: 0 0; opacity: 0.65; }
+  to { translate: 0 28px; opacity: 1; }
+}
+
+.duta-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3.25rem 1.25rem 5rem;
+}
+
+.duta-hero {
+  display: grid;
+  gap: 1.75rem;
+  align-items: end;
+  margin-bottom: 1.75rem;
+}
+
+@media (min-width: 860px) {
+  .duta-hero {
+    grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 0.7fr);
+  }
+}
+
+.duta-kicker {
+  margin: 0 0 0.8rem;
+  color: var(--duta-gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.duta-hero h1,
+.duta-dialog h2,
+.duta-stat-copy h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 5.4vw, 4.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.048em;
+}
+
+.duta-lead {
+  max-width: 40rem;
+  margin: 1.05rem 0 0;
+  color: #4a4946;
+  font-size: 1.06rem;
+  line-height: 1.7;
+}
+
+.duta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+@media (min-width: 860px) {
+  .duta-actions {
+    justify-content: flex-end;
+  }
+}
+
+.duta-pause,
+.duta-ghost,
+.duta-pick,
+.duta-submit,
+.duta-close {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.duta-pause,
+.duta-ghost,
+.duta-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.8rem;
+  padding: 0.7rem 1.05rem;
+  color: var(--duta-navy);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(18, 58, 92, 0.16);
+  border-radius: 999px;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+}
+
+.duta-pause:hover,
+.duta-ghost:hover,
+.duta-close:hover {
+  border-color: var(--duta-gold);
+  background: white;
+}
+
+.duta-turnout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.6rem;
+  padding: 1rem 1.1rem;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(255, 253, 249, 0.82);
+  border: 1px solid rgba(141, 115, 72, 0.28);
+  border-radius: 1.5rem;
+  box-shadow: 0 16px 40px rgba(18, 58, 92, 0.06);
+}
+
+.duta-turnout strong {
+  display: block;
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+}
+
+.duta-turnout p,
+.duta-turnout span {
+  margin: 0;
+}
+
+.duta-turnout p {
+  color: var(--duta-gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.duta-turnout span {
+  color: #5c5b57;
+  font-size: 0.92rem;
+}
+
+.duta-ring-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 5.6rem;
+  height: 5.6rem;
+}
+
+.duta-ring-wrap.is-large {
+  width: 11.5rem;
+  height: 11.5rem;
+}
+
+progress.duta-ring {
+  --size: 5.6rem;
+  --thickness: 0.45rem;
+  --track-color: rgba(18, 58, 92, 0.12);
+  --fill-color: #8d7348;
+  --value: attr(value type(<number>));
+  width: var(--size);
+  height: var(--size);
+  margin: 0;
+  border-radius: 50%;
+  border: var(--thickness) solid transparent;
+  background: conic-gradient(var(--fill-color) calc(var(--value) * 1%), var(--track-color) 0);
+  background-clip: border-area;
+  background-origin: border-box;
+  transition: --value 0s ease-in-out;
+  appearance: none;
+}
+
+.duta-ring-wrap.is-large progress.duta-ring {
+  --size: 11.5rem;
+  --thickness: 0.85rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  progress.duta-ring {
+    transition-duration: 0.6s;
+  }
+}
+
+progress.duta-ring::-webkit-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.duta-ring::-webkit-progress-value {
+  display: none;
+  background: none;
+}
+
+progress.duta-ring::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+@media (forced-colors: active) {
+  progress.duta-ring {
+    forced-color-adjust: none;
+    --fill-color: CanvasText;
+    --track-color: Canvas;
+  }
+}
+
+.duta-ring-content {
+  position: absolute;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.duta-ring-wrap.is-large .duta-ring-content {
+  font-size: 1.8rem;
+}
+
+.duta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.15rem;
+}
+
+.duta-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 1.6rem;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 22px 44px rgba(18, 58, 92, 0.08);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes duta-rise {
+      from {
+        opacity: 0;
+        translate: 0 42px;
+      }
+    }
+
+    .duta-card,
+    .duta-rank {
+      animation: duta-rise auto cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+
+  .duta-card {
+    transition: translate 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .duta-card:hover {
+    translate: 0 -8px;
+  }
+
+  .duta-card:hover .duta-photo-img {
+    scale: 1.05;
+  }
+
+  .duta-photo-img {
+    transition: scale 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.duta-card.is-chosen {
+  outline: 2px solid var(--duta-gold);
+  outline-offset: 4px;
+}
+
+.duta-photo {
+  position: relative;
+  aspect-ratio: 3 / 3.7;
+  background: var(--duta-navy-deep);
+  overflow: hidden;
+}
+
+.duta-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.duta-index {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.92);
+  color: var(--duta-navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.duta-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 2.4rem 1rem 0.95rem;
+  background: linear-gradient(180deg, transparent, rgba(8, 18, 30, 0.78));
+  color: white;
+}
+
+.duta-caption h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+
+.duta-fallback {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--duta-gold-soft);
+  font-size: 2rem;
+  letter-spacing: 0.08em;
+}
+
+.duta-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+  padding: 0.95rem 0.95rem 1rem;
+}
+
+.duta-meta,
+.duta-nim {
+  margin: 0;
+  color: #66645f;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.duta-pick,
+.duta-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.9rem;
+  margin-top: auto;
+  padding: 0.75rem 1rem 0.75rem 1.15rem;
+  border-radius: 999px;
+  color: white;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  background: linear-gradient(120deg, #1d5c8f 0%, #123a5c 58%, #8d7348 140%);
+  box-shadow: 0 12px 24px rgba(18, 58, 92, 0.2);
+}
+
+.duta-pick-arrow {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .duta-pick,
+  .duta-submit {
+    transition: translate 0.25s ease, opacity 0.25s ease;
+  }
+
+  .duta-pick:hover,
+  .duta-submit:hover {
+    translate: 0 -2px;
+  }
+
+  .duta-pick:hover .duta-pick-arrow {
+    translate: 3px 0;
+    transition: translate 0.25s ease;
+  }
+}
+
+.duta-pick:disabled,
+.duta-submit:disabled,
+.duta-close:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.duta-banner {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: 1.2rem;
+  background: var(--duta-navy);
+  color: white;
+}
+
+.duta-banner p {
+  margin: 0.3rem 0 0;
+}
+
+.duta-empty {
+  color: #4d4d4a;
+}
+
+.duta-dialog {
+  position: fixed;
+  inset: 0;
+  height: fit-content;
+  margin: auto;
+  width: min(34rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  border: 0;
+  border-radius: 1.6rem;
+  padding: 0;
+  color: var(--duta-ink);
+  background: #fffdf9;
+  box-shadow: 0 30px 80px rgba(12, 39, 64, 0.32);
+  opacity: 0;
+}
+
+.duta-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.duta-dialog::backdrop {
+  background: rgba(12, 24, 36, 0.58);
+  opacity: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.duta-dialog,
+.duta-dialog::backdrop {
+  transition:
+    opacity 0.18s ease,
+    display 0.18s ease,
+    overlay 0.18s ease;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .duta-dialog,
+  .duta-dialog::backdrop {
+    transition-duration: 0.32s;
+  }
+
+  .duta-dialog {
+    transition-property: opacity, translate, display, overlay;
+  }
+}
+
+.duta-dialog[open] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.duta-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .duta-dialog[open] {
+    opacity: 0;
+  }
+
+  .duta-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    .duta-dialog[open] {
+      translate: 0 18px;
+    }
+  }
+}
+
+.duta-dialog-body {
+  padding: 1.45rem 1.4rem 1.25rem;
+}
+
+.duta-dialog h1,
+.duta-dialog h2 {
+  margin: 0.2rem 0 0.45rem;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.duta-dialog p {
+  margin: 0;
+  color: #4d4d4a;
+  line-height: 1.6;
+}
+
+.duta-form {
+  display: grid;
+  gap: 0.95rem;
+  margin-top: 1.15rem;
+}
+
+.duta-field {
+  display: grid;
+  gap: 0.28rem;
+}
+
+.duta-hint {
+  margin: 0;
+  color: #66645f;
+  font-size: 0.82rem;
+}
+
+.duta-form label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.duta-form input {
+  width: 100%;
+  border: 1px solid rgba(20, 20, 19, 0.16);
+  border-radius: 1rem;
+  padding: 0.9rem 1rem;
+  font: inherit;
+  font-size: 1.08rem;
+  background: white;
+}
+
+.duta-form input:focus {
+  outline: 2px solid var(--duta-navy);
+  outline-offset: 2px;
+}
+
+.duta-form input[aria-invalid="true"] {
+  border-color: #9f2d2d;
+}
+
+.duta-error {
+  min-height: 1.2rem;
+  margin: 0;
+  color: #9f2d2d;
+  font-size: 0.9rem;
+}
+
+.duta-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+.duta-stage {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 860px) {
+  .duta-stage {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+}
+
+.duta-stat-copy h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+.duta-note {
+  margin: 0.8rem 0 0;
+  color: #5c5b57;
+}
+
+.duta-ranks {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.duta-rank {
+  display: grid;
+  grid-template-columns: 4.2rem 1fr;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.8rem;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 1.3rem;
+  box-shadow: 0 12px 30px rgba(18, 58, 92, 0.05);
+}
+
+.duta-rank img,
+.duta-rank-fallback {
+  width: 4.2rem;
+  height: 5.4rem;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 0.9rem;
+  background: var(--duta-navy);
+}
+
+.duta-rank-fallback {
+  display: grid;
+  place-items: center;
+  color: var(--duta-gold-soft);
+  font-weight: 700;
+}
+
+.duta-rank-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: baseline;
+  margin-bottom: 0.35rem;
+}
+
+.duta-rank-head label {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.duta-rank-head span {
+  color: var(--duta-navy);
+  font-weight: 700;
+}
+
+.duta-rank p {
+  margin: 0.4rem 0 0;
+  color: #66645f;
+  font-size: 0.86rem;
+}
+
+.duta-page progress.duta-bar {
+  --progress-bar-radius: 1e5px;
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  inline-size: 100%;
+  block-size: 0.55rem;
+  border-radius: var(--progress-bar-radius);
+  background: rgba(18, 58, 92, 0.1);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12);
+}
+
+.duta-page progress.duta-bar::-webkit-progress-bar {
+  background: transparent;
+}
+
+.duta-page progress.duta-bar::-webkit-progress-value {
+  background: linear-gradient(90deg, #1d5c8f, #8d7348);
+  border-radius: var(--progress-bar-radius);
+}
+
+.duta-page progress.duta-bar::-moz-progress-bar {
+  background: linear-gradient(90deg, #1d5c8f, #8d7348);
+  border-radius: var(--progress-bar-radius);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .duta-page progress.duta-bar::-webkit-progress-value {
+    transition: inline-size 0.45s ease;
+  }
+
+  .duta-page progress.duta-bar::-moz-progress-bar {
+    transition: inline-size 0.45s ease;
+  }
+}

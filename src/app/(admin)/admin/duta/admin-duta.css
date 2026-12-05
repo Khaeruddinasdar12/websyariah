@@ -1,0 +1,144 @@
+.admin-duta-dialog {
+  position: fixed;
+  inset: 0;
+  height: fit-content;
+  margin: auto;
+  width: min(44rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.25rem;
+  color: #111827;
+  background: #fff;
+}
+
+.admin-duta-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.admin-duta-dialog::backdrop {
+  background: rgba(17, 24, 39, 0.55);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.admin-duta-dialog h1 {
+  margin: 0 0 0.4rem;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.admin-duta-dialog p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.admin-duta-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.voter-table-wrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(24rem, 60vh);
+  margin-top: 0.9rem;
+  container-type: inline-size;
+}
+
+.voter-table-wrap table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+}
+
+.voter-table-wrap caption {
+  caption-side: top;
+  margin-bottom: 0.45rem;
+  text-align: start;
+  font-weight: 600;
+}
+
+.voter-table-wrap thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: #f9fafb;
+}
+
+.voter-table-wrap tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: #fff;
+  font-weight: 600;
+}
+
+.voter-table-wrap th,
+.voter-table-wrap td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+.voter-table-wrap table {
+  --label-2: "NIM";
+  --label-3: "Program studi";
+}
+
+@container (width < 600px) {
+  .voter-table-wrap table,
+  .voter-table-wrap thead,
+  .voter-table-wrap tbody,
+  .voter-table-wrap tr,
+  .voter-table-wrap th,
+  .voter-table-wrap td {
+    display: block;
+  }
+
+  .voter-table-wrap thead {
+    display: none;
+  }
+
+  .voter-table-wrap tr {
+    margin-block-end: 0.8rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+  }
+
+  .voter-table-wrap tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #f3f4f6;
+  }
+
+  .voter-table-wrap td:nth-child(2)::before {
+    content: var(--label-2) ": ";
+    font-weight: 600;
+  }
+
+  .voter-table-wrap td:nth-child(3)::before {
+    content: var(--label-3) ": ";
+    font-weight: 600;
+  }
+}
+
+.dark .admin-duta-dialog {
+  color: #f9fafb;
+  background: #111827;
+  border-color: #374151;
+}
+
+.dark .voter-table-wrap thead,
+.dark .voter-table-wrap tbody th {
+  background: #1f2937;
+}
+
+.dark .voter-table-wrap th,
+.dark .voter-table-wrap td,
+.dark .voter-table-wrap tr {
+  border-color: #374151;
+}

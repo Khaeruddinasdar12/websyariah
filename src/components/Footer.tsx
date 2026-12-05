@@ -80,6 +80,7 @@ export default function Footer() {
               <li><Link href="/tim-kami">{t('footer.lecturers')}</Link></li>
               <li><Link href="/ppid">{t('nav.ppid')}</Link></li>
               <li><Link href="/layanan">{t('nav.services')}</Link></li>
+              <li><Link href="/pemilihan-duta-2026">{t('nav.duta')}</Link></li>
             </ul>
           </div>
 

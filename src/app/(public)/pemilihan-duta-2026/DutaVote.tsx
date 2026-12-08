@@ -14,7 +14,13 @@ import {
   formatPersen,
   type DutaRingkasan,
 } from '@/lib/dutaElection';
-import { isValidBirthInput, isValidNim, isVotingOpen, normalizeBirthInput } from '@/lib/dutaEligibility';
+import {
+  DUTA_DEADLINE_LABEL,
+  isValidBirthInput,
+  isValidNim,
+  isVotingOpen,
+  normalizeBirthInput,
+} from '@/lib/dutaEligibility';
 import '@/app/duta.css';
 
 type Notice =
@@ -160,7 +166,7 @@ export default function DutaVote() {
             <h1>Duta Fakultas Syariah dan Hukum Islam.</h1>
             <p className="duta-lead">
               Mahasiswa aktif Hukum Ekonomi Syariah, Hukum Keluarga Islam, dan Hukum Tata Negara
-              memilih satu duta untuk tahun 2026. Pengisian ditutup 8 Desember 2026 pukul 07.00 WITA.
+              memilih satu duta untuk tahun 2026. Pemilihan diperpanjang sampai {DUTA_DEADLINE_LABEL}.
               Pilihan dikunci setelah tersimpan.
             </p>
           </div>
@@ -190,9 +196,17 @@ export default function DutaVote() {
         {closed ? (
           <div className="duta-banner" role="status">
             <strong>Pemilihan ditutup</strong>
-            <p>Batas pengisian adalah 8 Desember 2026 pukul 07.00 WITA.</p>
+            <p>Batas pengisian adalah {DUTA_DEADLINE_LABEL}.</p>
           </div>
-        ) : null}
+        ) : (
+          <div className="duta-banner" role="status">
+            <strong>Perpanjangan pemilihan</strong>
+            <p>
+              Pemilihan diperpanjang sampai {DUTA_DEADLINE_LABEL}. Sampai waktu itu, mahasiswa yang
+              belum memilih masih dapat menyimpan satu pilihan.
+            </p>
+          </div>
+        )}
 
         {notice && notice.kind !== 'absent' ? (
           <div className="duta-banner" role="status">

@@ -4,6 +4,7 @@ import {
   isAllowedProdi,
   isValidBirthInput,
   isValidNim,
+  DUTA_DEADLINE_LABEL,
   isVotingOpen,
   normalizeBirthInput,
   normalizeNim,
@@ -38,7 +39,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         code: 'closed',
-        message: 'Pemilihan ditutup pada 8 Desember 2026 pukul 07.00 WITA.',
+        message: `Pemilihan ditutup pada ${DUTA_DEADLINE_LABEL}.`,
       },
       { status: 403 }
     );

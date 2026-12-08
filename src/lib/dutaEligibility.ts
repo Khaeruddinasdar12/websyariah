@@ -59,8 +59,9 @@ export function isValidNim(value: string) {
   return /^[a-zA-Z0-9]{5,20}$/.test(value);
 }
 
-/** 8 Desember 2026, 07.00 WITA (UTC+8). Setelah waktu ini pemilihan tertutup. */
-export const DUTA_DEADLINE = new Date('2026-12-08T07:00:00+08:00');
+/** 8 Desember 2026, 16.00 WITA (Asia/Makassar, UTC+8, tanpa pergantian musim). */
+export const DUTA_DEADLINE = new Date('2026-12-08T16:00:00+08:00');
+export const DUTA_DEADLINE_LABEL = '8 Desember 2026 pukul 16.00 WITA';
 
 export function isVotingOpen(now = new Date()) {
   return now.getTime() < DUTA_DEADLINE.getTime();
